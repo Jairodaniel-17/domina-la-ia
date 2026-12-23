@@ -8,7 +8,7 @@ El libro propone un hábito de tres archivos por capítulo: `notas.md` (explica 
 
 ```bash
 git clone https://github.com/Jairodaniel-17/domina-la-ia
-cd domina-la-ia
+cd domina-la-ia/practicas
 python cap7_backprop_manual.py
 ```
 
