@@ -7,7 +7,8 @@ Este es el material de práctica de *Domina la IA Generativa*, de Jairo Mendoza,
 El libro propone un hábito de tres archivos por capítulo: `notas.md` (explica con tus palabras lo aprendido), `experimento.py` (una idea mínima probada) y `errores.md` (qué falló y cómo lo descubriste). Los scripts de esta carpeta **son tus `experimento.py` de partida**: cópialos a tu carpeta de experimentos, ejecútalos, y luego rómpelos a propósito.
 
 ```bash
-cd practicas
+git clone https://github.com/Jairodaniel-17/domina-la-ia
+cd domina-la-ia
 python cap7_backprop_manual.py
 ```
 
@@ -17,9 +18,9 @@ python cap7_backprop_manual.py
 - La mayoría de scripts usan **solo la librería estándar**: si tu equipo no tiene GPU ni paquetes instalados, puedes hacer la mayoría de las prácticas.
 - Los marcados con 🔧 necesitan dependencias o hardware extra (está indicado en su cabecera).
 
-## ¿Tienes un libro corto de la serie?
+## ¿Qué archivos son los de tu libro?
 
-El número del archivo es el del capítulo en la edición completa. En tu libro, réstale lo que indica la tabla:
+Los archivos llevan una numeración común a toda la serie. Para saber a qué capítulo de tu libro corresponde cada uno, réstale lo que indica la tabla:
 
 | Libro | Archivos | Tu capítulo |
 |---|---|---|
