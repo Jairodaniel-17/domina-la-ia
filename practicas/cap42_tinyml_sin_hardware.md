@@ -64,28 +64,28 @@ Este es el peldaño estrella: una red neuronal **entrenada con tu voz, corriendo
 2. Con el asistente de recolección de datos, graba con tu micrófono **30 ejemplos por palabra** de dos palabras que elijas (por ejemplo "luz" y "ventilador"), más 30 de ruido de fondo.
 3. Sigue el tutorial oficial *Continuous audio classification* (o el bloque **Keyword spotting** del panel): usa espectrogramas (la ventana de 1 segundo de la sección 42.2), entrena la red pequeña 1D, y revisa la matriz de confusión.
 4. En **Deployment**, elige **Quantized (INT8)** — ¿ves cuánto pesa ahora? compáralo con el FP32 del panel — y exporta como **Arduino library**.
-5. En Wokwi, crea un proyecto ESP32 y arrastra la librería exportada al proyecto (o usa la plantilla **"Edge Impulse keyword spotting"** que Wokwi trae integrada). Pulsa Play: el simulador reproduce un audio de prueba y el modelo dice qué palabra detectó, con sus milisegundos de inferencia en pantalla.
+5. En Wokwi, crea un proyecto ESP32 y añade la librería exportada. Wokwi no tiene micrófono: usa el ejemplo `static_buffer` de la librería, pega las muestras de una de tus grabaciones (Edge Impulse las muestra como *raw features*) y pulsa Play: el monitor serial dice qué palabra detectó y cuántos milisegundos tardó.
 
 Lo que estás viendo: espectrogramas, cuantización INT8, inferencia y postproceso — el capítulo entero ejecutándose en una pestaña del navegador.
 
 ## Peldaño 4 · Gestos con el acelerómetro (micro:bit en el navegador)
 
 1. Ve a `makecode.microbit.org` (simulador gratuito en el navegador, de Micro:bit Educational Foundation) y crea un proyecto nuevo.
-2. Ve a Extensiones y añade **Machine Learning** (la extensión "ML" de gestos).
-3. Entrena 3 gestos con el acelerómetro del micro:bit virtual: **sacudir / inclinar a la izquierda / quieto**.
-4. Programa: si detecta "sacudir", muestra una cara feliz; "inclinar", un contador de puntos.
+2. En el simulador, programa reglas para 3 gestos del acelerómetro virtual: **sacudir / inclinar a la izquierda / quieto**.
+3. Si detecta "sacudir", muestra una cara feliz; "inclinar", suma un punto en un contador.
+4. Si tienes una placa V2 real, entrena tus propios gestos con **micro:bit CreateAI** (`createai.microbit.org`) y compara el modelo con tus reglas. El simulador solo no graba datos de entrenamiento.
 5. **Juego:** haz "piedra, papel o tijera" contra la placa, o un dado electrónico que "lanzas" sacudiendo.
 
-Alternativa igual de buena para empezar: **Tinkercad Circuits** (`autodesk.com/tinkercad` → Circuits), muy usado en talleres de Latinoamérica, con simulación de Arduino y una interfaz de bloques amable.
+Alternativa igual de buena para empezar: **Tinkercad Circuits** (`tinkercad.com` → Circuits), muy usado en talleres de Latinoamérica, con simulación de Arduino y una interfaz de bloques amable.
 
 ## Peldaño 5 · Tu computadora como dispositivo de borde (TFLite local)
 
 1. En Teachable Machine, exporta tu modelo del peldaño 1 en formato **TensorFlow Lite (Quantized)**.
-2. Descárgalo y cárgalo en tu propia computadora con Python y la librería `tflite-runtime` (o `tensorflow-lite` vía pip):
+2. Descárgalo y cárgalo en tu propia computadora con Python y el intérprete LiteRT de Google (`pip install ai-edge-litert`):
 
 ```python
 # tu primer despliegue TFLite en tu propio equipo
-from tflite_runtime.interpreter import Interpreter
+from ai_edge_litert.interpreter import Interpreter
 interp = Interpreter(model_path="model.tflite")
 interp.allocate_tensors()
 entrada  = interp.get_input_details()[0]
@@ -94,11 +94,11 @@ print("Tamaño de entrada:", entrada["shape"])       # lo que exige el modelo
 print("Tipo de datos:", entrada["dtype"])           # int8 si lo exportaste cuantizado
 ```
 
-3. **Experimento de contención en miniatura** (sección 42.5): corre el clasificador de imágenes y, a la vez, reproduce música mientras grabas audio. Observa tu monitor de recursos: dos modelos "peleando" por CPU es la contención del estudio de caso de N cámaras, en escala de laptop.
+3. **Experimento de contención en miniatura** (sección 42.6): corre el clasificador de imágenes y, a la vez, reproduce música mientras grabas audio. Observa tu monitor de recursos: dos modelos "peleando" por CPU es la contención del estudio de caso de N cámaras, en escala de laptop.
 
 ## Para llevar al mundo físico (cuando quieras, no cuando toca)
 
-El código del peldaño 3 corre **sin cambios** en un ESP32 real. Cuando decidas comprar uno (cuesta lo que un almuerzo en tiendas de electrónica de cualquier ciudad del continente), el checklist mínimo:
+El modelo del peldaño 3 es el mismo en un ESP32 real; lo que cambia es el código que lee el micrófono. Cuando decidas comprar uno (cuesta lo que un almuerzo en tiendas de electrónica de cualquier ciudad del continente), el checklist mínimo:
 
 - ESP32 DevKit + cable micro-USB de **datos** (no de carga: el error clásico).
 - Conecta el micrófono real (INMP441 o MAX9814) donde estaba el potenciómetro.
