@@ -19,7 +19,7 @@ CATALOGO = [  # (nombre, parámetros en miles de millones) — referencia 2025-2
     ("qwen3:32b", 32), ("llama3.3:70b", 70),
 ]
 
-CUANTIZACION = {  # bytes por parámetro aproximados
+CUANTIZACION = {  # bytes por parámetro aproximados, de más a menos precisa
     "fp16 (sin cuantizar)": 2.0,
     "q8": 1.0,
     "q4": 0.55,   # los bloques q4 reales llevan algo de overhead
@@ -36,6 +36,7 @@ def cabe_en(gb_disponibles):
             gb_necesarios = n * bpp
             if gb_necesarios <= usables:
                 mejor = (etiqueta, gb_necesarios)
+                break  # la primera que cabe es la más precisa
         filas.append((nombre, n, mejor))
     return filas
 

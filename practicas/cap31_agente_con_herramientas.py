@@ -16,6 +16,7 @@ sin API. En un agente real, cada 'decidir' es una llamada al LLM.
 
 UMBRAL_APROBACION_HUMANA = 200.0   # EUR: por encima, pide permiso
 MAX_PASOS = 8                      # freno contra bucles infinitos
+PEDIDO_ID = "7741"                 # prueba también con "8130"
 
 # ---------- Herramientas (mock): entradas y salidas reales, sin red ----------
 
@@ -52,14 +53,11 @@ def decidir(paso, memoria):
     """Devuelve (accion, argumentos). Reglas fijas que imitan al LLM del capítulo."""
     pedido = memoria.get("pedido")
     if pedido is None:
-        return "buscar_pedido", {"pedido_id": "7741"}
+        return "buscar_pedido", {"pedido_id": PEDIDO_ID}
     if memoria.get("politica") is None:
         return "leer_politica", {"tema": "reembolsos"}
     if memoria.get("reembolso") is None:
-        importe = pedido["importe"]
-        if importe > UMBRAL_APROBACION_HUMANA:
-            return "emitir_reembolso", {"pedido_id": pedido["id"], "importe": importe}
-        return "emitir_reembolso", {"pedido_id": pedido["id"], "importe": importe}
+        return "emitir_reembolso", {"pedido_id": pedido["id"], "importe": pedido["importe"]}
     return "FIN", {}
 
 def ejecutar(accion, args, memoria):
@@ -74,15 +72,14 @@ def ejecutar(accion, args, memoria):
         memoria["politica"] = pol
         return pol
     if accion == "emitir_reembolso":
-        humano = memoria["pedido"]["importe"] > UMBRAL_APROBACION_HUMANA
-        r = HERRAMIENTAS[accion](aprobado_por_humano=humano, **args)
+        r = HERRAMIENTAS[accion](**args)
         memoria["reembolso"] = r
         return r
     return {}
 
 def main():
     print("=" * 62)
-    print("TRAZA COMPLETA DEL AGENTE (tarea: 'mi monstera llegó rota, 34,90 EUR')")
+    print("TRAZA COMPLETA DEL AGENTE (tarea: 'mi pedido llegó roto')")
     print("=" * 62)
     memoria = {}
     for paso in range(1, MAX_PASOS + 1):
@@ -100,8 +97,8 @@ def main():
     print("Lectura de la traza (hazlo con ojo crítico):")
     print("  1. El agente NO reembolsó de inmediato: primero verificó reglas.")
     print("  2. La política y el umbral de 200 EUR son los 'frenos' invisibles.")
-    print("  3. Cambia el importe del pedido 8130 en el código y vuelve a correr:")
-    print("     el reembolso grande pide aprobación humana. Eso es diseño de agente.")
+    print("  3. Pon PEDIDO_ID = \"8130\" y vuelve a correr: el reembolso de 240 EUR sale")
+    print("     BLOQUEADO porque ningún humano lo aprobó. Eso es diseño de agente.")
 
 if __name__ == "__main__":
     main()
