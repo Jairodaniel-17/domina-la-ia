@@ -8,8 +8,6 @@ Hands-on material for the English edition of Jairo Mendoza's AI books. Everythin
 
 The number in the file name (`ch30`, `ch13`…) is the chapter number in the complete edition, which is why it doesn't start at 1 in the short books. The tables below do the math for you. Chapters that aren't listed have no files.
 
-> The book may cite these files by their Spanish paths (`practicas/cap…`). The English version has the same chapter number, in `practice/ch…`.
-
 ## Book 1 · Prompts, Agents, and MCP
 
 | Your chapter | Files in `practice/` | You need |
