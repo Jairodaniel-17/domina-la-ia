@@ -2,6 +2,7 @@
 
 ## 2026-12-24
 
+- Prácticas en inglés para la edición en inglés: carpeta `practice/` (código, datos, guías y `requirements`) e índice en `README.en.md`.
 - Índice por libro e instalación en Windows, Mac y Linux en `README.md`; en `practicas/README.md`, qué pide cada práctica y hasta dónde se comprobó.
 - Archivos `requirements-cap*.txt` con versiones probadas.
 - Arreglado: `faster-whisper` fallaba con `av` 18 o superior; «del rostro al LED» fallaba con OpenCV 5 y no corría sin puerto serial.

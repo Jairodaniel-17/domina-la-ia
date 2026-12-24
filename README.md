@@ -1,3 +1,5 @@
+**[English version → README.en.md](README.en.md)**
+
 # Prácticas de los libros *Domina la IA*
 
 Material de práctica de la serie *Domina la IA* y de *Domina la IA Generativa*, de Jairo Mendoza. Todo está en la carpeta [`practicas/`](practicas/).
