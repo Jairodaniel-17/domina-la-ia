@@ -3,8 +3,10 @@
 
 Uso:      python cap36_transcribir_audio.py audio.mp3 [--modelo base]
 Requisitos (marcado 🔧 en el README): instalar UNA de las dos opciones:
-    pip install faster-whisper      (recomendado: más rápido en CPU)
-    pip install openai-whisper      (el original de OpenAI)
+    pip install -r requirements-cap36.txt   (faster-whisper: recomendado, más
+                                             rápido en CPU y no pide FFmpeg)
+    pip install openai-whisper              (el original de OpenAI, el del
+                                             capítulo; necesita FFmpeg instalado)
 Descarga el modelo la primera vez (~75 MB el 'base').
 
 Qué practicas:
@@ -60,7 +62,7 @@ def main():
         pass
 
     print("No tienes Whisper instalado. Instala UNA opción:")
-    print("    pip install faster-whisper")
+    print("    pip install -r requirements-cap36.txt   (faster-whisper)")
     print("    pip install openai-whisper")
     print("y vuelve a correr este script. (Nada se descarga hasta entonces.)")
     sys.exit(1)

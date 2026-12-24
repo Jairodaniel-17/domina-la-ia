@@ -2,7 +2,7 @@
 """practicas/cap38_tabular_basico.py — Capítulo 38: de CSV a decisión, con un bosque.
 
 Uso:      python cap38_tabular_basico.py
-Requisitos (marcado 🔧 en el README):  pip install scikit-learn
+Requisitos (marcado 🔧 en el README):  pip install -r requirements-cap38.txt
 
 Qué practicas (el proyecto del capítulo en miniatura):
   1. Baseline ANTES de modelo: ¿tu 'modelo complejo' le gana a lo tonto?
@@ -20,7 +20,7 @@ try:
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import accuracy_score
 except ImportError:
-    print("Necesitas scikit-learn:  pip install scikit-learn")
+    print("Necesitas scikit-learn:  pip install -r requirements-cap38.txt")
     raise SystemExit(1)
 
 def main():

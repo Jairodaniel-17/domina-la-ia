@@ -19,14 +19,28 @@ Los pasos 2 a 4 (ONNX → FP16 → INT8 con calibración) son **idénticos**: `q
 
 ## Requisitos
 
+Python 3.10 a 3.13. Desde `practicas/`, en tu entorno virtual (ver [README.md](README.md)).
+
+Solo CPU (Windows, Linux o Mac con Apple Silicon):
+
 ```bash
-pip install ultralytics onnx onnxruntime          # solo CPU
-pip install ultralytics onnx onnxruntime-gpu      # con GPU NVIDIA (FP16 y latencia en GPU)
+pip install -r requirements-cap42-detector.txt
 ```
+
+Con GPU NVIDIA (Windows o Linux; FP16 y latencia en GPU), en un entorno nuevo y en este orden:
+
+```bash
+pip install torch==2.11.0 torchvision --index-url https://download.pytorch.org/whl/cu126
+pip install -r requirements-cap42-detector.txt
+pip uninstall -y onnxruntime
+pip install onnxruntime-gpu==1.22.0
+```
+
+Comprobado el 24-dic-2026 en Windows con las dos instalaciones. En Mac con procesador Intel no hay PyTorch reciente: no corre.
 
 - Disco: ~250 MB (pesos, cuatro ONNX, 200 imágenes de calibración y coco128).
 - Sin GPU funciona igual: salta la fila FP16 y la columna de latencia en GPU.
-- Con `onnxruntime-gpu`, la versión debe casar con el CUDA de tu PyTorch (la 1.22 es CUDA 12; las 1.23+ ya son CUDA 13).
+- La versión de `onnxruntime-gpu` debe casar con el CUDA de tu PyTorch (la 1.22 es CUDA 12; las 1.23+ ya son CUDA 13).
 
 ## Los datos: pequeños, públicos y separados
 
@@ -42,6 +56,15 @@ python cap42_comprimir_detector.py --calib 300 --dispositivo cpu
 ```
 
 Tarda entre 5 y 15 minutos. Deja todo en `comprimir_detector_out/` y la tabla en `comprimir_detector_out/resultados.md`.
+
+## Para seguir en TensorRT (capítulo 23)
+
+La sección *TensorRT paso a paso* parte de dos archivos que salen de aquí:
+
+- `yolo11m_fp32.onnx`: es `comprimir_detector_out/fp32.onnx`; cópialo con ese nombre.
+- `calib.npz`: ejecuta el script con `--npz` y queda en `comprimir_detector_out/` (200 imágenes ocupan cerca de 1 GB).
+
+TensorRT y Model Optimizer no están incluidos en `requirements`: necesitan GPU NVIDIA y su propia instalación, y los comandos de esa sección no se han vuelto a comprobar desde este repositorio.
 
 ## Resultado de referencia (ejecutado el 13-oct-2026)
 

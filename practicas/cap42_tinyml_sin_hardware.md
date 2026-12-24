@@ -81,7 +81,7 @@ Alternativa igual de buena para empezar: **Tinkercad Circuits** (`tinkercad.com`
 ## Peldaño 5 · Tu computadora como dispositivo de borde (TFLite local)
 
 1. En Teachable Machine, exporta tu modelo del peldaño 1 en formato **TensorFlow Lite (Quantized)**.
-2. Descárgalo y cárgalo en tu propia computadora con Python y el intérprete LiteRT de Google (`pip install ai-edge-litert`):
+2. Descárgalo y cárgalo en tu propia computadora con Python y el intérprete LiteRT de Google (Python 3.10 a 3.13; `pip install -r requirements-cap42-tinyml.txt`; no hay versión para Mac con procesador Intel). Guarda el `model.tflite` junto a este programa:
 
 ```python
 # tu primer despliegue TFLite en tu propio equipo

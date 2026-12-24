@@ -18,12 +18,14 @@ import random
 
 random.seed(42)  # reproducible: el capítulo explica por qué "determinismo imposible"
 
+# Los mismos candidatos de la tabla del capítulo. "(resto)" junta en una sola
+# fila a los demás tokens del vocabulario, para que las cuentas cuadren.
 LOGITS = {
     "París": 12.4,
     "París.": 11.3,
-    "Londres": 10.8,
-    "Roma": 10.1,
-    "paris": 9.5,
+    "Paris": 10.1,
+    "la": 9.8,
+    "(resto)": 10.15,
 }
 
 PREGUNTA = "La capital de Francia es"

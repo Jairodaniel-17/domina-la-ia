@@ -33,7 +33,7 @@ Guarda las dos salidas completas. No las parafrasees de memoria: cópialas.
 
 ## Paso 3 — La rúbrica
 
-Califica cada salida de 0 a 2 en cada criterio (rúbrica del libro):
+Califica cada salida de 0 a 2 en cada criterio (rúbrica adaptada de la del libro):
 
 | Criterio | 0 | 1 | 2 |
 |---|---|---|---|

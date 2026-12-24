@@ -1,17 +1,20 @@
 # Capítulo 43 — De cero a tu IA en un servidor: guía de despliegue
 
 Capítulo del libro: **43 — IA en la Nube: AWS, GCP, OCI y tu Propio VPS** (Etapa 3 · Llevar a producción).
-Requisitos: un VPS básico (2-4 GB de RAM basta para empezar) y 60 minutos. Los comandos asumen Ubuntu 22.04+.
+Requisitos: un VPS con 4-8 GB de RAM y 60 minutos. Los comandos asumen Ubuntu 24.04.
 
 ## Checklist de despliegue en orden
 
 ### 1. Acceso seguro (antes que cualquier cosa)
+
+`ssh-keygen` y `ssh` funcionan en Windows, Mac y Linux. `ssh-copy-id` no existe en Windows: desde PowerShell usa `type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh usuario@IP_DEL_SERVIDOR "mkdir -p .ssh; cat >> .ssh/authorized_keys"`.
 
 ```bash
 ssh-keygen -t ed25519 -C "tu-cursor"          # en TU equipo, no en el servidor
 ssh-copy-id usuario@IP_DEL_SERVIDOR           # copia tu llave pública
 sudo nano /etc/ssh/sshd_config                # PasswordAuthentication no
 sudo systemctl restart ssh
+sudo sshd -T | grep passwordauthentication    # debe decir "no"; si no, revisa sshd_config.d/
 ```
 
 ### 2. Firewall: cerrar todo, abrir lo mínimo
@@ -28,24 +31,78 @@ sudo ufw status
 
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
-ollama pull llama3.1:8b
-curl http://localhost:11434/api/generate -d '{"model":"llama3.1:8b","prompt":"hola","stream":false}'
+ollama pull llama3.2
+curl http://localhost:11434/api/generate -d '{"model":"llama3.2","prompt":"hola","stream":false}'
 ```
 
-El puerto 11434 **no** se abre al mundo: el proxy lo expone con HTTPS.
+El puerto 11434 **no** se abre al mundo: el proxy expone con HTTPS tu API, y solo tu API habla con el modelo.
 
 ### 4. Contenedor con la API (reproducible)
 
+En el servidor, crea la carpeta `/opt/mi-api` (`sudo mkdir -p /opt/mi-api`) con estos tres archivos (`sudo nano /opt/mi-api/app.py`, etc.).
+
+`app.py`:
+
+```python
+import hmac
+import json
+import os
+import urllib.request
+
+from fastapi import FastAPI, Header, HTTPException
+
+MODELO_URL = os.environ.get("MODELO_URL", "http://127.0.0.1:11434")
+CLAVE_API = os.environ.get("CLAVE_API", "")
+app = FastAPI()
+
+
+@app.get("/salud")
+def salud():
+    return {"estado": "ok"}
+
+
+@app.get("/preguntar")
+def preguntar(q: str, x_clave: str = Header("")):
+    # Sin clave, cualquiera en internet gastaría tu servidor.
+    if not CLAVE_API or not hmac.compare_digest(x_clave.encode(), CLAVE_API.encode()):
+        raise HTTPException(401, "clave incorrecta")
+    cuerpo = json.dumps({"model": "llama3.2", "prompt": q, "stream": False}).encode()
+    pedido = urllib.request.Request(MODELO_URL + "/api/generate", cuerpo,
+                                    {"Content-Type": "application/json"})
+    with urllib.request.urlopen(pedido, timeout=300) as r:
+        return {"respuesta": json.load(r)["response"]}
+```
+
+`requirements.txt`:
+
+```text
+fastapi==0.168.4
+uvicorn==0.58.0
+```
+
+`Dockerfile`:
+
+```dockerfile
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app.py .
+ENV MODELO_URL=http://127.0.0.1:11434
+USER nobody
+CMD ["uvicorn", "app:app", "--host", "127.0.0.1", "--port", "8000"]
+```
+
+Construye y arranca. La clave se genera en el servidor y no se guarda en Git:
+
 ```bash
-# Dockerfile mínimo en /opt/mi-api
-# FROM python:3.12-slim
-# WORKDIR /app
-# COPY requirements.txt .
-# RUN pip install --no-cache-dir -r requirements.txt
-# COPY app.py .
-# ENV MODELO_URL=http://host.containers.internal:11434
-# CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
-sudo docker build -t mi-api /opt/mi-api && sudo docker run -d --restart unless-stopped -p 127.0.0.1:8000:8000 mi-api
+sudo apt install -y docker.io
+openssl rand -hex 24                          # copia el resultado: es tu CLAVE_API
+sudo docker build -t mi-api /opt/mi-api
+# --network host: el contenedor usa la red del servidor y así alcanza a Ollama en 127.0.0.1
+sudo docker run -d --restart unless-stopped --network host -e CLAVE_API=PEGA_AQUI_TU_CLAVE mi-api
+curl http://127.0.0.1:8000/salud
+curl -H "X-Clave: PEGA_AQUI_TU_CLAVE" "http://127.0.0.1:8000/preguntar?q=hola"
 ```
 
 ### 5. TLS con Caddy (certificado automático)
@@ -62,7 +119,7 @@ sudo systemctl reload caddy
 ### 6. Verificación observable (la "salida esperada" del experimento)
 
 ```bash
-curl -s https://ia.tudominio.com/health                 # {"status":"ok"}
+curl -s https://ia.tudominio.com/salud                  # {"estado":"ok"}
 sudo ss -tlnp | grep -v 127.0.0.1                       # nada inesperado escuchando
 sudo journalctl -u ollama --since "10 min ago"          # logs del modelo
 ```

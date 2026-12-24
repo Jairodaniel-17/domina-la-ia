@@ -2,11 +2,12 @@
 """practicas/cap35_qlearning_laberinto.py — Capítulo 35: Q-learning en el pasillo.
 
 Ejecuta:  python cap35_qlearning_laberinto.py           (pasillo del capítulo)
-          python cap35_qlearning_laberinto.py --trampa  (con castingo en la casilla B)
+          python cap35_qlearning_laberinto.py --trampa  (con castigo en la casilla B)
 Requisitos: solo la librería estándar.
 
 Qué practicas:
-  1. El pasillo de 4 casillas del capítulo, con la ecuación de actualización real.
+  1. El pasillo de 4 casillas del capítulo, con la ecuación de actualización real
+     (aquí la variante con coste de -1 por paso, en lugar de +10 al llegar).
   2. El efecto de gamma: si bajas gamma de 0.9 a 0.1, el agente se vuelve miope.
   3. Cómo una penalización (-10) cambia la política sin cambiar el objetivo.
 
@@ -70,8 +71,8 @@ def main():
 
     print("Lectura: con gamma = 0.9 el agente ve la meta 'desde lejos'")
     print("(los valores crecen hacia la meta); con gamma = 0.1 es miope y")
-    print("solo reacciona a la recompensa inmediata. Eso es el dilema")
-    print("explorar/aprovechar hecho aritmética.")
+    print("solo reacciona a la recompensa inmediata. Gamma decide")
+    print("cuánto pesa el futuro en cada casilla.")
 
 if __name__ == "__main__":
     main()

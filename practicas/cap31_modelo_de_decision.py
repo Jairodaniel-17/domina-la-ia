@@ -3,7 +3,7 @@
 
 Ejecuta:  python cap31_modelo_de_decision.py                 (checkpoint multilingüe)
           python cap31_modelo_de_decision.py --modelo raiz   (checkpoint en inglés)
-Requisitos: torch, transformers, huggingface_hub y safetensors (pip install -U ...).
+Requisitos: Python 3.10 a 3.13 y  pip install -r requirements-cap31.txt
             Descarga ~0,6 GB (multilingüe) o ~1,7 GB (raíz) la primera vez.
             GPU opcional: en CPU funciona, solo es más lento.
 

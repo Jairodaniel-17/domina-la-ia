@@ -1,76 +1,136 @@
-# Prácticas del libro — *Domina la IA Generativa*
+# Prácticas de los libros *Domina la IA*
 
-Este es el material de práctica de *Domina la IA Generativa*, de Jairo Mendoza, y de la serie de libros cortos *Domina la IA*. Cada archivo corresponde a un capítulo y está pensado para que *hagas*, no solo leas.
+Material de práctica de la serie *Domina la IA* y de *Domina la IA Generativa*, de Jairo Mendoza. Todo está en la carpeta [`practicas/`](practicas/).
 
-## Cómo usarlas
+**Busca tu libro:** [1](#libro-1--prompts-agentes-y-mcp) · [2](#libro-2--modelos-de-lenguaje-y-rag) · [3](#libro-3--imagen-vídeo-y-3d-con-ia) · [4](#libro-4--de-la-neurona-al-transformer) · [5](#libro-5--llevar-la-ia-a-producción) · [6](#libro-6--ia-responsable) · [7](#libro-7--voz-robots-y-ciencia-con-ia) · [8](#libro-8--ia-en-el-mundo-real) · [9](#libro-9--matemática-y-cómputo-para-ia) · [edición completa o tomos](#edición-completa-o-tomos) · [cómo instalar](#cómo-instalar-y-ejecutar)
 
-El libro propone un hábito de tres archivos por capítulo: `notas.md` (explica con tus palabras lo aprendido), `experimento.py` (una idea mínima probada) y `errores.md` (qué falló y cómo lo descubriste). Los scripts de esta carpeta **son tus `experimento.py` de partida**: cópialos a tu carpeta de experimentos, ejecútalos, y luego rómpelos a propósito.
+El número del archivo (`cap30`, `cap13`…) es el del capítulo en la edición completa, por eso no empieza en 1 en los libros cortos. Las tablas de abajo ya hacen la cuenta. Los capítulos que no salen en la tabla no tienen archivos.
+
+## Libro 1 · Prompts, agentes y MCP
+
+| Tu capítulo | Archivos en `practicas/` | Necesitas |
+|---|---|---|
+| 1 | `cap30_evaluador_de_prompts.py` | Python |
+| 2 | `cap31_agente_con_herramientas.py` | Python |
+| 2 | `cap31_modelo_de_decision.py` y `.md` | [librerías](practicas/README.md) |
+| 3 | `cap32_contrato_mcp.py --self-test` | Python |
+| 5 | `cap34_presupuesto_modelo_local.py` | Python (el resto del capítulo, Ollama) |
+
+## Libro 2 · Modelos de lenguaje y RAG
+
+| Tu capítulo | Archivos en `practicas/` | Necesitas |
+|---|---|---|
+| 1 | `cap13_anatomia_generacion.py` | Python |
+| 3 | `cap15_rag_minimo.py` | Python |
+
+## Libro 3 · Imagen, vídeo y 3D con IA
+
+| Tu capítulo | Archivos en `practicas/` | Necesitas |
+|---|---|---|
+| 2 | `cap18_difusion_paso_a_paso.py` | Python |
+| 3 | sin archivo: el proyecto está en el libro | GPU |
+
+## Libro 4 · De la neurona al Transformer
+
+| Tu capítulo | Archivos en `practicas/` | Necesitas |
+|---|---|---|
+| 2 | `cap7_backprop_manual.py` | Python |
+| 4 | `cap9_vision_sintetica.py` | Python |
+
+## Libro 5 · Llevar la IA a producción
+
+| Tu capítulo | Archivos en `practicas/` | Necesitas |
+|---|---|---|
+| 2 | `cap22_presupuesto_entrenamiento.py` | Python |
+| 3 | `cap23_monitorizacion_deriva.py` | Python |
+| 3 (TensorRT) | `cap42_comprimir_detector.py` y `.md` | [librerías](practicas/README.md) y GPU NVIDIA |
+
+## Libro 6 · IA responsable
+
+Este libro no tiene archivos de práctica: sus actividades se hacen con lo que explica cada capítulo.
+
+## Libro 7 · Voz, robots y ciencia con IA
+
+| Tu capítulo | Archivos en `practicas/` | Necesitas |
+|---|---|---|
+| 1 | `cap35_qlearning_laberinto.py` | Python |
+| 2 | `cap36_transcribir_audio.py` | [librerías](practicas/README.md) |
+| 4 | `cap38_tabular_basico.py` | [librerías](practicas/README.md) |
+
+## Libro 8 · IA en el mundo real
+
+| Tu capítulo | Archivos en `practicas/` | Necesitas |
+|---|---|---|
+| 1 | `cap42_tinyml_sin_hardware.md` | un navegador |
+| 1 | `cap42_rostro_a_led.md` | [librerías](practicas/README.md) y webcam |
+| 1 | `cap42_comprimir_detector.py` y `.md` | [librerías](practicas/README.md) |
+| 2 | `cap43_servidor_despliegue.md` | un servidor (opcional) |
+
+## Libro 9 · Matemática y cómputo para IA
+
+| Tu capítulo | Archivos en `practicas/` | Necesitas |
+|---|---|---|
+| 1 | `cap1_observa_y_compara.md` | un chatbot |
+
+## Edición completa o tomos
+
+El número del archivo es el de tu capítulo: el capítulo 13 usa `cap13_…`.
+
+## Cómo instalar y ejecutar
+
+### 1. Descarga las prácticas
+
+Sin Git: en la página del repositorio, botón **Code → Download ZIP**, y descomprímelo. Con Git:
 
 ```bash
 git clone https://github.com/Jairodaniel-17/domina-la-ia
-cd domina-la-ia/practicas
-python cap7_backprop_manual.py
 ```
 
-## Requisitos
+Luego abre una terminal dentro de la carpeta `practicas` (tras el ZIP la carpeta de fuera se llama `domina-la-ia-main`):
 
-- Python 3.9 o superior.
-- La mayoría de scripts usan **solo la librería estándar**: si tu equipo no tiene GPU ni paquetes instalados, puedes hacer la mayoría de las prácticas.
-- Los marcados con 🔧 necesitan dependencias o hardware extra (está indicado en su cabecera).
+```bash
+cd domina-la-ia/practicas
+```
 
-## ¿Qué archivos son los de tu libro?
+### 2. Instala Python
 
-Los archivos llevan una numeración común a toda la serie. Para saber a qué capítulo de tu libro corresponde cada uno, réstale lo que indica la tabla:
+Recomendado: **3.12**. Para los scripts marcados «Python» basta 3.9 o superior; los que piden librerías, de 3.10 a 3.13.
 
-| Libro | Archivos | Tu capítulo |
-|---|---|---|
-| 1. Prompts, agentes y MCP | `cap30` a `cap34` | número menos 29 (`cap30` es el 1) |
-| 2. Modelos de lenguaje y RAG | `cap13` a `cap16` | número menos 12 (`cap13` es el 1) |
-| 3. Imagen, vídeo y 3D con IA | `cap17` a `cap20` | número menos 16 (`cap17` es el 1) |
-| 4. De la neurona al Transformer | `cap6` a `cap12` | número menos 5 (`cap6` es el 1) |
-| 5. Llevar la IA a producción | `cap21` a `cap25` | número menos 20 (`cap21` es el 1) |
-| 6. IA responsable | `cap26` a `cap29` | número menos 25 (`cap26` es el 1) |
-| 7. Voz, robots y ciencia con IA | `cap35` a `cap41` | número menos 34 (`cap35` es el 1) |
-| 8. IA en el mundo real | `cap42` a `cap45` | número menos 41 (`cap42` es el 1) |
-| 9. Matemática y cómputo para IA | `cap1` a `cap5` | el mismo número (`cap1` es el 1) |
+- **Windows:** instalador de [python.org](https://www.python.org/downloads/) (marca *Add python.exe to PATH*) o `winget install Python.Python.3.12`.
+- **Mac:** instalador de python.org o `brew install python@3.12`.
+- **Linux:** suele venir instalado (`python3 --version`). En Debian y Ubuntu, para el paso 4: `sudo apt install python3-venv`.
 
-## Mapa capítulo → práctica
+### 3. Ejecuta un script sin librerías
 
-| Capítulo | Tema | Práctica | Requisitos |
-|---|---|---|---|
-| 1 | Observar antes de teorizar | `cap1_observa_y_compara.md` | nada |
-| 7 | Backpropagation | `cap7_backprop_manual.py` | nada |
-| 9 | Visión clásica, componentes y partición por grupos | `cap9_vision_sintetica.py` | librería estándar; datos sintéticos |
-| 13 | Anatomía de una generación (LLM) | `cap13_anatomia_generacion.py` | nada |
-| 15 | RAG y recuperación semántica | `cap15_rag_minimo.py` | nada |
-| 18 | Difusión paso a paso | `cap18_difusion_paso_a_paso.py` | nada |
-| 19 | LoRA sobre difusión | proyecto del capítulo (Diffusers) 🔧 | GPU |
-| 22 | Presupuesto de entrenamiento | `cap22_presupuesto_entrenamiento.py` | nada |
-| 23 | Monitorización y deriva | `cap23_monitorizacion_deriva.py` | nada |
-| 30 | Evaluación de prompts | `cap30_evaluador_de_prompts.py` | nada |
-| 31 | Agentes con herramientas | `cap31_agente_con_herramientas.py` | nada |
-| 31 | Modelo de decisión: enrutar sin generar texto (Laya) | `cap31_modelo_de_decision.py` + `cap31_modelo_de_decision.md` | torch + transformers 🔧 (GPU opcional) |
-| 32 | Contratos MCP sobre stdio | `cap32_contrato_mcp.py --self-test` | librería estándar; sin SDK ni servicio externo |
-| 34 | Modelos locales | `cap34_presupuesto_modelo_local.py` + proyecto del capítulo | nada / Ollama 🔧 |
-| 35 | Q-learning | `cap35_qlearning_laberinto.py` | nada |
-| 36 | Voz con Whisper | `cap36_transcribir_audio.py` | dependencias 🔧 |
-| 38 | ML tabular | `cap38_tabular_basico.py` | scikit-learn 🔧 |
-| 42 | TinyML sin hardware | `cap42_tinyml_sin_hardware.md` | nada (todo en el navegador) |
-| 42 | Comprimir un detector YOLO de ~40 MB (ONNX, FP16, INT8) | `cap42_comprimir_detector.py` + `cap42_comprimir_detector.md` | ultralytics + onnxruntime 🔧 (GPU opcional) |
-| 42 | Rostro → LED (percepción + actuador) | `cap42_rostro_a_led.md` | webcam + OpenCV 🔧 (Proteus o Wokwi) |
-| 43 | Servidores en la nube | `cap43_servidor_despliegue.md` | un VPS (opcional) 🔧 |
+```text
+Windows:       py cap7_backprop_manual.py
+Mac y Linux:   python3 cap7_backprop_manual.py
+```
 
-## Estado de verificación
+### 4. Solo si tu práctica pide librerías: entorno virtual
 
-- `cap42_comprimir_detector.py`: **verificado** el 13-oct-2026 ejecutándolo completo (RTX 3050 6 GB, ONNX Runtime 1.22, Ultralytics 8.4); la tabla de resultados está en su guía. Ultralytics es **AGPL-3.0**: lee el aviso de licencia de la guía antes de usarlo en un producto.
+Windows (PowerShell):
 
-- `cap31_modelo_de_decision.py`: **verificado** el 13-oct-2026 ejecutándolo completo con los dos checkpoints (RTX 3050 6 GB, torch 2.11, transformers 4.57): 8/9 aciertos con el multilingüe, mediana 21 ms; detalle en su guía.
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements-cap38.txt
+python cap38_tabular_basico.py
+```
 
-## Reglas del juego
+Si PowerShell no deja activar, ejecuta antes `Set-ExecutionPolicy -Scope Process RemoteSigned`.
 
-1. **Ejecuta antes de modificar.** Compara tu salida con la salida esperada que imprime el script.
-2. **Rompe una cosa por script.** Cambia un parámetro y predice el resultado *antes* de correr. Anota la predicción en `errores.md`.
-3. **Corrige con el Solucionario.** Las Comprobaciones rápidas y los Ejercicios por niveles del libro tienen respuestas razonadas en el apéndice final del libro.
-4. **Sin GPU, no te detengas.** Todo lo que no es entrenar desde cero se puede aprender con números pequeños.
+Mac y Linux:
 
-Este material acompaña a un libro en español; los comentarios de los scripts están en español a propósito: la práctica también se aprende en tu idioma.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-cap38.txt
+python cap38_tabular_basico.py
+```
+
+Cambia `cap38` por tu práctica. Con el entorno activado, `python` funciona en los tres sistemas. Qué pide cada una (descargas, GPU, webcam, sistemas donde no corre) está en [`practicas/README.md`](practicas/README.md).
+
+## Cómo aprovecharlas
+
+El libro propone tres archivos por capítulo: `notas.md` (explica con tus palabras lo aprendido), `experimento.py` (una idea mínima probada) y `errores.md` (qué falló y cómo lo descubriste). Estos scripts **son tus `experimento.py` de partida**: cópialos a tu carpeta, ejecútalos y luego rómpelos a propósito.

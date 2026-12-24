@@ -17,9 +17,9 @@ Datos (pequeños y públicos):
     distintas de las de evaluación (calibrar con el conjunto de prueba es
     hacer trampa).
 
-Requisitos 🔧:
-    pip install ultralytics onnx onnxruntime        # CPU
-    pip install ultralytics onnx onnxruntime-gpu    # si tienes GPU NVIDIA
+Requisitos 🔧 (Python 3.10 a 3.13):
+    pip install -r requirements-cap42-detector.txt
+    Con GPU NVIDIA hay dos pasos más: ver cap42_comprimir_detector.md.
 
 LICENCIA — léelo antes de usar esto en un producto: Ultralytics (el paquete y
 sus pesos YOLO) se distribuye bajo AGPL-3.0. Aprender y experimentar es libre;
@@ -31,6 +31,7 @@ explica cómo repetir lo mismo con un detector Apache 2.0.
 Uso:
     python cap42_comprimir_detector.py                       # yolo11m, GPU si hay
     python cap42_comprimir_detector.py --calib 300 --dispositivo cpu
+    python cap42_comprimir_detector.py --npz                 # además, calib.npz (capítulo 23)
 """
 
 import argparse
@@ -206,6 +207,8 @@ def main():
     ap.add_argument("--calib", type=int, default=200, help="imágenes de calibración (100-500)")
     ap.add_argument("--dispositivo", choices=["cuda", "cpu"], default="cuda")
     ap.add_argument("--salida", default="comprimir_detector_out")
+    ap.add_argument("--npz", action="store_true",
+                    help="guarda calib.npz para ModelOpt (capítulo 23); ~5 MB por imagen")
     a = ap.parse_args()
 
     import torch
@@ -247,6 +250,8 @@ def main():
     # 4. INT8 con calibración
     print(f"\n[4/5] Cuantizar a INT8 con {a.calib} imágenes de calibración")
     calib = bajar_calibracion(Path("calibracion_coco_test2017"), a.calib)
+    if a.npz:  # mismo preprocesado que la calibración de aquí
+        np.savez(out / "calib.npz", images=np.concatenate([letterbox(r) for r in calib]))
     ingenua, int8 = out / "int8_ingenua.onnx", out / "int8.onnx"
     if not ingenua.exists():
         cuantizar_int8(fp32, ingenua, calib, excluir=[])

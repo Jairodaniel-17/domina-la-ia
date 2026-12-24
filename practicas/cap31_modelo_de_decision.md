@@ -8,8 +8,9 @@ Descargar **Laya** (Convai Innovations, Apache 2.0) y usarlo como primer paso de
 
 ## Requisitos
 
-- Python 3.10+ con `torch`, `transformers`, `huggingface_hub` y `safetensors`:
-  `pip install -U torch transformers huggingface_hub safetensors`
+- Python 3.10 a 3.13. Desde la carpeta `practicas/`, en tu entorno virtual (ver [README.md](README.md)):
+  `pip install -r requirements-cap31.txt`
+- En Mac con procesador Intel no hay PyTorch 2.11: esta práctica no corre ahí.
 - Disco: ~0,6 GB (checkpoint multilingüe) o ~1,7 GB (checkpoint en inglés, `--modelo raiz`).
 - GPU opcional. En CPU funciona igual, con latencias de cientos de milisegundos.
 - Si la carga se queda colgada y tienes TensorFlow instalado: `USE_TF=0` antes de ejecutar.
@@ -32,6 +33,8 @@ El script fija una revisión concreta del repositorio del modelo e importa su c�
 | raíz en inglés (ModernBERT-large) | 7 | 8 | 31 ms | 38 ms |
 
 Lectura: el checkpoint en inglés *elige* casi igual de bien en español, pero con confianzas tan bajas que casi todo acaba en manos de una persona. El multilingüe solo duda donde un humano también dudaría (el saludo que no encaja en ninguna cola, el repartidor que entregó en otra casa) y en un error real: confundió un reembolso con un problema técnico, con confianza 0,44, así que el umbral lo frenó. Tus milisegundos dependerán de tu hardware: lo que importa es el orden de magnitud frente a un LLM que redacta.
+
+En CPU (comprobado el 24-dic-2026 con las mismas versiones) el multilingüe da los mismos 8 aciertos, con una mediana de ~125 ms; el checkpoint en inglés da 6 en lugar de 7, porque en varios mensajes su confianza es casi cero y cualquier diferencia de redondeo cambia la elección.
 
 ## Rómpelo a propósito
 

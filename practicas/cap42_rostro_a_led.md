@@ -1,7 +1,7 @@
 # Capítulo 42 — Del rostro al LED: percepción + actuador con Arduino simulado
 
 Capítulos del libro: **42 — IA en el Borde** (la cadena completa), **9 — Redes Convolucionales** (cómo "ve" la máquina) y **40 — Robótica** (del píxel al actuador).
-Requisitos: una webcam, Python 3.9+ con `opencv-python` y `pyserial`, y **Proteus** (si tu universidad lo tiene) **o Wokwi en el navegador (gratis)** como alternativa.
+Requisitos: una webcam, Python 3.10 a 3.13 con las librerías de `requirements-cap42-rostro.txt` (`pip install -r requirements-cap42-rostro.txt`; no uses OpenCV 5, que ya no trae el detector de rostros de esta práctica), y **Proteus** (si tu universidad lo tiene) **o Wokwi en el navegador (gratis)** como alternativa.
 Origen: adaptado de un examen real de *Simulación de Sistemas* (2023) de una universidad peruana — el clásico "une todo lo que aprendiste" de un ciclo completo.
 
 ## El desafío original
@@ -17,12 +17,13 @@ Lo interesante es que une las tres piezas que este libro separa en capítulos: *
 # rostro_a_led.py — percepción en la PC, actuación en el Arduino
 import cv2, serial, sys
 
-# Serial: ajusta el puerto (COM4, /dev/ttyUSB0...) y la tasa a la del simulador
+# Serial: el puerto se pasa al ejecutar (COM4, /dev/ttyUSB0...); la tasa, la del simulador
+puerto = sys.argv[1] if len(sys.argv) > 1 else "COM4"
 try:
-    arduino = serial.Serial("COM4", 9600, timeout=1)
+    arduino = serial.Serial(puerto, 9600, timeout=1)
 except serial.SerialException as e:
-    print(f"No pude abrir el puerto serial ({e}). ¿Está el simulador corriendo?")
-    sys.exit(1)
+    print(f"Sin puerto serial ({e}). Sigo solo con la cámara; el LED no se moverá.")
+    arduino = None
 
 cascade = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
 cam = cv2.VideoCapture(0)
@@ -60,7 +61,8 @@ while True:
 
     # Enviar SOLO cuando cambia el estado (¿por qué? piensa en 30 envíos por segundo...)
     if encendido != encendido_anterior:
-        arduino.write(b"1" if encendido else b"0")
+        if arduino:
+            arduino.write(b"1" if encendido else b"0")
         encendido_anterior = encendido
 
     cv2.imshow("rostro -> led", frame)
@@ -69,10 +71,14 @@ while True:
     if tecla == ord("i"): modo = "i"
     if tecla == 27: break                      # ESC para salir
 
-cam.release(); arduino.close()
+cam.release()
+if arduino:
+    arduino.close()
 ```
 
 Fíjate en la línea del envío condicional: sin ella, el script enviaría un carácter en *cada* fotograma (~30 por segundo) y saturarías el serial con información repetida. Enviar **solo cuando cambia el estado** es tu primera lección de eficiencia en un canal estrecho — la misma idea del "envío de eventos, no de crudos" del borde.
+
+Guárdalo como `rostro_a_led.py` y ejecútalo con tu puerto: `python rostro_a_led.py COM4` en Windows, `python rostro_a_led.py /dev/ttyUSB0` en Linux, `python rostro_a_led.py /dev/tty.usbserial-XXXX` en Mac (en Mac y Linux puede ser `python3`; en Mac acepta el permiso de cámara para la terminal, y en Linux añade tu usuario al grupo `dialout` si el puerto da «permiso denegado»). Para salir, ESC.
 
 ## Pieza 2 · El actuador (sketch de Arduino)
 
@@ -110,7 +116,7 @@ void loop() {
 
 ### Opción B — Wokwi (gratis, sin instalar nada)
 
-Si no tienes Proteus, monta el mismo circuito en `wokwi.com` (Arduino Uno + LED en el pin 7 con su resistencia), pega el sketch, y usa el **monitor serial integrado** para escribir a mano `n`, `i`, `1` y `0`. No hay webcam en el circuito, pero puedes validar *toda la lógica del actuador* (los cuatro casos: N/encendido, N/apagado, I/encendido, I/apagado) antes de conectar la pieza de Python. La parte de la cámara corre aparte en tu PC con el mismo script.
+Si no tienes Proteus, monta el mismo circuito en `wokwi.com` (Arduino Uno + LED en el pin 7 con su resistencia), pega el sketch, y usa el **monitor serial integrado** para escribir a mano `n`, `i`, `1` y `0`. No hay webcam en el circuito, pero puedes validar *toda la lógica del actuador* (los cuatro casos: N/encendido, N/apagado, I/encendido, I/apagado) antes de conectar la pieza de Python. La parte de la cámara corre aparte en tu PC con el mismo script, que funciona aunque no haya puerto serial.
 
 ## Checklist de pruebas (los "casos N" y "casos I" del examen)
 

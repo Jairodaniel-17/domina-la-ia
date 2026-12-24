@@ -67,10 +67,10 @@ def main():
     mejor = puntajes[0][1]
     print(f"    Contexto elegido -> {DOCUMENTOS[mejor]}")
 
-    print("\n[3] Reranking manual: el cross-encoder del capítulo reordena con más")
-    print("    criterio. Aquí, muestra honesta: el ganador por palabras no es")
-    print("    necesariamente el mejor SEMÁNTICAMENTE (el doc d4 habla de chunking,")
-    print("    que es lo que la consulta realmente pregunta).")
+    print("\n[3] Reranking: aquí d4 gana porque comparte las palabras 'documentos' y")
+    print("    'largos' con la consulta, no porque se haya entendido la pregunta.")
+    print("    Mira d1 (KV cache), que empata con d3 (RAG) sin tener relación: el")
+    print("    cross-encoder del capítulo está para corregir ese orden.")
 
     print("\nRompe una cosa: agrega el documento")
     print("  'El chunking también se usa en redes para dividir datos grandes.'")
