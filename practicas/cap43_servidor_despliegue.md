@@ -1,7 +1,7 @@
 # Capítulo 43 — De cero a tu IA en un servidor: guía de despliegue
 
 Capítulo del libro: **43 — IA en la Nube: AWS, GCP, OCI y tu Propio VPS** (Etapa 3 · Llevar a producción).
-Requisitos: un VPS con 4-8 GB de RAM y 60 minutos. Los comandos asumen Ubuntu 24.04.
+Requisitos: un VPS con 4-8 GB de RAM y 60 minutos. Los comandos asumen Ubuntu 26.04 o 24.04 (LTS).
 
 ## Checklist de despliegue en orden
 

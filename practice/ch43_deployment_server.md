@@ -1,7 +1,7 @@
 # Chapter 43 — From Zero to Your AI on a Server: A Deployment Guide
 
 Book chapter: **43 — AI in the Cloud: AWS, GCP, OCI, and Your Own VPS** (Stage 3 · Ship).
-Requirements: a VPS with 4–8 GB of RAM and 60 minutes. The commands assume Ubuntu 24.04.
+Requirements: a VPS with 4–8 GB of RAM and 60 minutes. The commands assume Ubuntu 26.04 or 24.04 (LTS).
 
 ## Deployment Checklist, in Order
 

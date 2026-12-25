@@ -10,6 +10,8 @@ El número del archivo (`cap30`, `cap13`…) es el del capítulo en la edición 
 
 ## Libro 1 · Prompts, agentes y MCP
 
+En Amazon: [Kindle](https://www.amazon.com/dp/B0HXPNF6XX) · [papel](https://www.amazon.com/dp/B0HXNY9MBY) · [papel a color](https://www.amazon.com/dp/B0HXQZK5NR)
+
 | Tu capítulo | Archivos en `practicas/` | Necesitas |
 |---|---|---|
 | 1 | `cap30_evaluador_de_prompts.py` | Python |
@@ -19,6 +21,8 @@ El número del archivo (`cap30`, `cap13`…) es el del capítulo en la edición 
 | 5 | `cap34_presupuesto_modelo_local.py` | Python (el resto del capítulo, Ollama) |
 
 ## Libro 2 · Modelos de lenguaje y RAG
+
+En Amazon: [Kindle](https://www.amazon.com/dp/B0HXPZ4JRK)
 
 | Tu capítulo | Archivos en `practicas/` | Necesitas |
 |---|---|---|
